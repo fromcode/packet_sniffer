@@ -3,7 +3,6 @@ from scapy.all import sniff, Ether, IP, TCP, ARP
 from scapy.utils import wrpcap
 from colorama import Fore, Style, init
 from datetime import datetime
-import os
 import sys
 
 # Initialize colorama
