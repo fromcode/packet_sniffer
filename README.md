@@ -1,54 +1,54 @@
 # 📡 Python Packet Sniffer
 
-Alat penyadapan paket jaringan berbasis Python yang dirancang untuk tujuan **pendidikan dan analisis jaringan**. Program ini menangkap paket data yang berjalan di antarmuka jaringan secara real-time, lalu menyimpannya dalam format `.pcap` untuk dianalisis lebih lanjut menggunakan Wireshark.
+A Python-based network packet sniffing tool designed for **educational and network analysis purposes**. This program captures data packets traveling through a network interface in real-time, then saves them in `.pcap` format for further analysis using Wireshark.
 
-> ⚠️ **Peringatan Penggunaan:** Tool ini dibuat **semata-mata untuk keperluan edukasi dan riset jaringan**. Penggunaan untuk memantau lalu lintas jaringan tanpa izin adalah tindakan ilegal dan tidak etis. Pastikan Anda hanya menggunakannya pada jaringan yang Anda miliki atau yang telah mendapatkan izin eksplisit.
-
----
-
-## 🎯 Tujuan
-
-Proyek ini bertujuan untuk:
-
-- **Memahami Arsitektur Protokol Jaringan** — Mempelajari secara langsung bagaimana paket data dikirim, diterima, dan diurai berdasarkan lapisan model jaringan (OSI / TCP/IP).
-- **Visualisasi Data Jaringan** — Menampilkan informasi paket secara terstruktur dan berwarna di terminal.
-- **Ekspor ke Wireshark** — Menyimpan hasil tangkapan ke file `.pcap` agar bisa dianalisis secara mendalam menggunakan Wireshark.
+> ⚠️ **Usage Warning:** This tool was built **solely for educational and network research purposes**. Using it to monitor network traffic without authorization is illegal and unethical. Make sure you only use it on networks you own or have explicit permission to monitor.
 
 ---
 
-## 🧩 Prasyarat
+## 🎯 Objectives
 
-Pastikan perangkat Anda telah menginstal berikut sebelum menjalankan program:
+This project aims to:
 
-| Prasyarat | Versi Minimum | Keterangan |
-|-----------|---------------|------------|
-| [Python](https://www.python.org/downloads/) | 3.0+ | Runtime utama program |
-| [Wireshark](https://www.wireshark.org/download.html) | Terbaru | Untuk membuka dan menganalisis file `.pcap` |
-
----
-
-## 📦 Library yang Digunakan
-
-Program ini menggunakan beberapa library berikut:
-
-| Library | Fungsi |
-|---------|--------|
-| [`scapy`](https://scapy.net/) | Engine utama untuk menangkap dan mengurai paket jaringan |
-| [`colorama`](https://pypi.org/project/colorama/) | Memberikan warna pada output terminal agar mudah dibaca |
-| [`argparse`](https://docs.python.org/3/library/argparse.html) | Mengelola argumen yang diberikan saat menjalankan program via CLI |
+- **Understand Network Protocol Architecture** — Learn firsthand how data packets are sent, received, and parsed across network model layers (OSI / TCP/IP).
+- **Visualize Network Data** — Display packet information in a structured, color-coded format directly in the terminal.
+- **Export to Wireshark** — Save captured packets to a `.pcap` file for in-depth analysis using Wireshark.
 
 ---
 
-## ⚙️ Instalasi
+## 🧩 Prerequisites
 
-### 1. Clone atau unduh repositori ini
+Make sure the following are installed on your system before running the program:
+
+| Prerequisite | Minimum Version | Description |
+|--------------|-----------------|-------------|
+| [Python](https://www.python.org/downloads/) | 3.0+ | Main program runtime |
+| [Wireshark](https://www.wireshark.org/download.html) | Latest | For opening and analyzing `.pcap` files |
+
+---
+
+## 📦 Libraries Used
+
+This program uses the following libraries:
+
+| Library | Purpose |
+|---------|---------|
+| [`scapy`](https://scapy.net/) | Core engine for capturing and parsing network packets |
+| [`colorama`](https://pypi.org/project/colorama/) | Adds color to terminal output for easier readability |
+| [`argparse`](https://docs.python.org/3/library/argparse.html) | Handles command-line arguments passed when running the program |
+
+---
+
+## ⚙️ Installation
+
+### 1. Clone or download this repository
 
 ```bash
 git clone https://github.com/fromcode/packet_sniffer.git
 cd packet-sniffer
 ```
 
-### 2. (Opsional) Buat virtual environment
+### 2. (Optional) Create a virtual environment
 
 ```bash
 python -m venv venv
@@ -56,7 +56,7 @@ source venv/bin/activate        # Linux / macOS
 venv\Scripts\activate           # Windows
 ```
 
-### 3. Install dependensi
+### 3. Install dependencies
 
 ```bash
 pip install scapy colorama
@@ -64,79 +64,79 @@ pip install scapy colorama
 
 ---
 
-## 🚀 Cara Menjalankan
+## 🚀 How to Run
 
-Program dijalankan melalui command line. Beberapa argumen tersedia untuk mengkustomisasi sesi penangkapan paket.
+The program is run via the command line. Several arguments are available to customize the capture session.
 
-### Contoh penggunaan dasar
+### Basic usage
 
 ```bash
-# Linux / macOS (memerlukan hak akses root)
+# Linux / macOS (requires root privileges)
 sudo python sniffer.py
 
-# Windows (jalankan terminal sebagai Administrator)
+# Windows (run terminal as Administrator)
 python sniffer.py
 ```
 
-### Contoh dengan argumen
+### Usage with arguments
 
 ```bash
-# Menentukan interface dan jumlah paket yang ditangkap
+# Specify interface and number of packets to capture
 sudo python sniffer.py -i eth0 -c 100
 
-# Menyimpan output ke file .pcap tertentu
-sudo python sniffer.py -i eth0 -o hasil_capture.pcap
+# Save output to a specific .pcap file
+sudo python sniffer.py -i eth0 -o capture_output.pcap
 ```
 
-> 💡 **Tips:** Di Linux/macOS, Scapy memerlukan hak akses **root/superuser** untuk menangkap paket mentah. Di Windows, jalankan terminal sebagai **Administrator**.
+> 💡 **Tip:** On Linux/macOS, Scapy requires **root/superuser** privileges to capture raw packets. On Windows, run the terminal as **Administrator**.
 
 ---
 
-## 🔄 Cara Kerja
+## 🔄 How It Works
 
 ```
-[ Jaringan ] 
+[ Network ] 
      │
      ▼
-[ Scapy menyadap paket secara real-time ]
+[ Scapy intercepts packets in real-time ]
      │
      ▼
-[ Paket diurai & ditampilkan di terminal (dengan warna via Colorama) ]
+[ Packets are parsed & displayed in terminal (color-coded via Colorama) ]
      │
      ▼
-[ Program dihentikan (Ctrl+C) ]
+[ Program is stopped (Ctrl+C) ]
      │
      ▼
-[ Hasil disimpan sebagai file .pcap ]
+[ Results are saved as a .pcap file ]
      │
      ▼
-[ File dibuka & dianalisis di Wireshark ]
+[ File is opened & analyzed in Wireshark ]
 ```
 
-1. Program mulai mendengarkan antarmuka jaringan yang ditentukan.
-2. Setiap paket yang lewat ditangkap dan diurai berdasarkan protokolnya (Ethernet, IP, TCP/UDP, dll.).
-3. Informasi ditampilkan secara real-time di terminal dengan kode warna untuk memudahkan pembacaan.
-4. Ketika program dihentikan (`Ctrl+C`), semua paket yang tertangkap disimpan ke file `.pcap`.
-5. File `.pcap` dapat dibuka di **Wireshark** untuk analisis mendalam.
+1. The program starts listening on the specified network interface.
+2. Every passing packet is captured and parsed based on its protocol (Ethernet, IP, TCP/UDP, etc.).
+3. Information is displayed in real-time in the terminal with color codes for easy reading.
+4. When the program is stopped (`Ctrl+C`), all captured packets are saved to a `.pcap` file.
+5. The `.pcap` file can be opened in **Wireshark** for in-depth analysis.
 
 ---
 
-## 📊 Menganalisis File .pcap di Wireshark
+## 📊 Analyzing the .pcap File in Wireshark
 
-Setelah program menghasilkan file `.pcap`:
+After the program generates a `.pcap` file:
 
-1. Buka **Wireshark**.
-2. Pilih menu `File` → `Open`.
-3. Navigasi ke file `.pcap` yang dihasilkan.
-4. Gunakan fitur **filter** Wireshark untuk menyaring paket, contoh:
-   - `tcp` → hanya tampilkan paket TCP
-   - `ip.addr == 192.168.1.1` → filter berdasarkan IP tertentu
-   - `http` → hanya paket HTTP
+1. Open **Wireshark**.
+2. Go to `File` → `Open`.
+3. Navigate to the generated `.pcap` file.
+4. Use Wireshark's **filter** feature to narrow down packets, for example:
+   - `tcp` → show only TCP packets
+   - `ip.addr == 192.168.1.1` → filter by a specific IP address
+   - `http` → show only HTTP packets
 
 ---
 
 ## 🛡️ Disclaimer
 
-Proyek ini dibuat untuk **keperluan akademis dan edukasi** dalam mata kuliah Kriptografi dan Keamanan Jaringan. Penggunaan tool ini untuk memantau, mencegat, atau menganalisis lalu lintas jaringan orang lain **tanpa izin adalah tindakan ilegal** dan melanggar privasi. Penulis tidak bertanggung jawab atas penyalahgunaan alat ini.
+This project was created for **academic and educational purposes** in the context of a Cryptography and Network Security course. Using this tool to monitor, intercept, or analyze someone else's network traffic **without permission is illegal** and a violation of privacy. The authors are not responsible for any misuse of this tool.
 
 ---
