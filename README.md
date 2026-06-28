@@ -121,6 +121,8 @@ sudo python sniffer.py -i eth0 -o capture_output.pcap
 
 ---
 
+## 📷 Screenshoot
+
 ## 🛡️ Disclaimer
 
 This project was created for **academic and educational purposes** in the context of a Cryptography and Network Security course. Using this tool to monitor, intercept, or analyze someone else's network traffic **without permission is illegal** and a violation of privacy. The authors are not responsible for any misuse of this tool.
