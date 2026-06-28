@@ -122,6 +122,8 @@ sudo python sniffer.py -i eth0 -o capture_output.pcap
 ---
 
 ## 📷 Screenshoot
+![Screenshot](terminal.png)
+![Screenshot](wireshark.png)
 
 ## 🛡️ Disclaimer
 
