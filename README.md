@@ -121,20 +121,6 @@ sudo python sniffer.py -i eth0 -o capture_output.pcap
 
 ---
 
-## 📊 Analyzing the .pcap File in Wireshark
-
-After the program generates a `.pcap` file:
-
-1. Open **Wireshark**.
-2. Go to `File` → `Open`.
-3. Navigate to the generated `.pcap` file.
-4. Use Wireshark's **filter** feature to narrow down packets, for example:
-   - `tcp` → show only TCP packets
-   - `ip.addr == 192.168.1.1` → filter by a specific IP address
-   - `http` → show only HTTP packets
-
----
-
 ## 🛡️ Disclaimer
 
 This project was created for **academic and educational purposes** in the context of a Cryptography and Network Security course. Using this tool to monitor, intercept, or analyze someone else's network traffic **without permission is illegal** and a violation of privacy. The authors are not responsible for any misuse of this tool.
