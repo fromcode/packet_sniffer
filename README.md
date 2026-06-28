@@ -29,15 +29,13 @@ Pastikan perangkat Anda telah menginstal berikut sebelum menjalankan program:
 
 ## 📦 Library yang Digunakan
 
-Program ini menggunakan beberapa library pihak ketiga berikut:
+Program ini menggunakan beberapa library berikut:
 
 | Library | Fungsi |
 |---------|--------|
 | [`scapy`](https://scapy.net/) | Engine utama untuk menangkap dan mengurai paket jaringan |
 | [`colorama`](https://pypi.org/project/colorama/) | Memberikan warna pada output terminal agar mudah dibaca |
 | [`argparse`](https://docs.python.org/3/library/argparse.html) | Mengelola argumen yang diberikan saat menjalankan program via CLI |
-
-> 📝 `datetime` dan `sys` adalah bagian dari **Python Standard Library** dan tidak perlu diinstal secara terpisah.
 
 ---
 
@@ -46,7 +44,7 @@ Program ini menggunakan beberapa library pihak ketiga berikut:
 ### 1. Clone atau unduh repositori ini
 
 ```bash
-git clone https://github.com/username/packet-sniffer.git
+git clone https://github.com/fromcode/packet_sniffer.git
 cd packet-sniffer
 ```
 
@@ -123,19 +121,6 @@ sudo python sniffer.py -i eth0 -o hasil_capture.pcap
 
 ---
 
-## 📂 Struktur File
-
-```
-packet-sniffer/
-│
-├── sniffer.py          # File utama program
-├── requirements.txt    # Daftar dependensi library
-├── README.md           # Dokumentasi proyek ini
-└── output/             # Folder tempat file .pcap tersimpan (dibuat otomatis)
-```
-
----
-
 ## 📊 Menganalisis File .pcap di Wireshark
 
 Setelah program menghasilkan file `.pcap`:
@@ -155,15 +140,3 @@ Setelah program menghasilkan file `.pcap`:
 Proyek ini dibuat untuk **keperluan akademis dan edukasi** dalam mata kuliah Kriptografi dan Keamanan Jaringan. Penggunaan tool ini untuk memantau, mencegat, atau menganalisis lalu lintas jaringan orang lain **tanpa izin adalah tindakan ilegal** dan melanggar privasi. Penulis tidak bertanggung jawab atas penyalahgunaan alat ini.
 
 ---
-
-## 👥 Tim Pengembang
-
-**Kelompok 5** — Universitas Bina Sarana Informatika (UBSI)  
-Mata Kuliah: Kriptografi  
-Dosen Pembimbing: Desmulyati, ST, M.Kom
-
----
-
-## 📄 Lisensi
-
-Proyek ini dibuat untuk tujuan edukasi. Silakan gunakan dan modifikasi sesuai kebutuhan pembelajaran Anda.
